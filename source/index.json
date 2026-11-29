@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-29T13:32:20Z",
+  "generated": "2026-11-29T13:39:42Z",
   "packages": [
     {
       "id": "m2z",
@@ -16,7 +16,7 @@
       "files": [
         {
           "target": null,
-          "url": "http://127.0.0.1:8099/m2z-0.1.0.zoba",
+          "url": "https://c-fuego.github.io/zoba-packages/source/m2z-0.1.0.zoba",
           "sha256": "273d497111bf3ba056412ab65ae1ac5423cab15cd211db7c1d889bc98da5e4a5",
           "size": 248599
         }
