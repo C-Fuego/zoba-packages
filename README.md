@@ -11,22 +11,33 @@ The package source: the signed index and the package files it lists.
   Ed25519 signature over the exact bytes of `index.json`.
 - `source/*.zoba` — the package files the index points at.
 
-## Development source
+## The source
 
-The index in `source/` today is signed with the **test key** that the core compiles in
-(`~/.zoba` builds of zoba contain the matching public key id `82681505b459659c`), and its
-`files[].url` points at `http://127.0.0.1:8099/`. It exists so the whole path — signed
-index, `pkg update`, `pkg install <id>` — can be exercised end to end before a real
-source is published.
-
-To try it:
+The index in `source/` is signed with the key whose public half the core trusts
+(id `91595da2ad854ed9`), and `files[].url` points at
+`https://c-fuego.github.io/zoba-packages/source/`. The repository is public and
+GitHub Pages serves it from `main`, so this is the address to give a core:
 
 ```sh
-cd source && python3 -m http.server 8099
-zoba config set packages.source http://127.0.0.1:8099/
+zoba config set packages.source https://c-fuego.github.io/zoba-packages/source/
 zoba pkg update
 zoba pkg install m2z
 ```
+
+## Adding or updating a package
+
+```sh
+zoba pkg pack <package folder> -o source            # writes <id>-<version>.zoba
+tools/make-index.py --packages source \
+  --base https://c-fuego.github.io/zoba-packages/source \
+  --key ~/.zoba-source/key.pem                    # the private key, never in this repo
+git add -A && git commit -m "feat(源): …" && git push
+```
+
+`make-index.py` reads each package's manifest out of its `.zoba`, hashes the file,
+and writes `index.json` plus `index.json.sig` (`{"key", "signature"}`). Every
+change needs a fresh signature; `pkg update` refuses an index whose signature does
+not match.
 
 ## Publishing for real
 
