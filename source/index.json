@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "generated": "2026-11-29T13:26:00Z",
+  "packages": [
+    {
+      "id": "m2z",
+      "version": "0.1.0",
+      "name": {
+        "en": "m2z"
+      },
+      "summary": {
+        "en": "Install Miyu packages into Zoba"
+      },
+      "kind": "bundle",
+      "origin": "github.com/C-Fuego/m2z",
+      "official": true,
+      "files": [
+        {
+          "target": null,
+          "url": "http://127.0.0.1:8099/m2z-0.1.0.zoba",
+          "sha256": "273d497111bf3ba056412ab65ae1ac5423cab15cd211db7c1d889bc98da5e4a5",
+          "size": 248599
+        }
+      ]
+    }
+  ]
+}
