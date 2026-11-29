@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-29T13:26:00Z",
+  "generated": "2026-11-29T13:32:20Z",
   "packages": [
     {
       "id": "m2z",
@@ -9,10 +9,9 @@
         "en": "m2z"
       },
       "summary": {
-        "en": "Install Miyu packages into Zoba"
+        "en": "Fetch a Miyu package by id and convert it into a Zoba package"
       },
       "kind": "bundle",
-      "origin": "github.com/C-Fuego/m2z",
       "official": true,
       "files": [
         {
